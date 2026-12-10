@@ -84,22 +84,21 @@ The per-service YAML files — datasources, broker hosts, issuer URIs — are ve
 ## Prerequisites
 
 - Docker with Docker Compose v2
-- `git`, `curl`, `jq`, and an SSH client
-- GitHub SSH access configured and verified for your account. The Config Server is an SSH Git submodule (`git@github.com:lautarorisso/config-server.git`), so an HTTPS-only GitHub setup cannot complete the recursive clone.
+- `git`, `curl` and `jq`
 
 ## Quick Start
 
-Clone recursively over SSH, then run the single recruiter-friendly startup command:
+The Config Server lives in its own repository, [`lautarorisso/config-server`](https://github.com/lautarorisso/config-server), and is part of this system: it is included as a Git submodule and Docker Compose builds and starts it with the other services. Clone with `--recurse-submodules` so it comes along, then run the single startup command:
 
 ```bash
-git clone --recurse-submodules git@github.com:lautarorisso/incident-management-system.git
+git clone --recurse-submodules https://github.com/lautarorisso/incident-management-system.git
 cd incident-management-system
 ./start-demo.sh
 ```
 
 The script builds and starts all **11 containers** (**5 infrastructure + 6 application/platform services**), waits for service health, Keycloak, Eureka registration, and gateway routing, then exits successfully only when the API demo is ready. It reuses the same readiness gates as the E2E launcher and does not run the E2E suite.
 
-> Already cloned without submodules? After confirming GitHub SSH access, run `git submodule update --init --recursive`.
+> Already cloned without submodules? Run `git submodule update --init --recursive`; without it, `services/config-server` is empty and the Config Server image cannot be built.
 
 | URL | What |
 |-----|------|
@@ -558,3 +557,7 @@ incident-management-system/
     ├── shared/                 # Cross-service DTOs and shared config
     └── user-service/           # User profiles (layered)
 ```
+
+## License
+
+[MIT](LICENSE)
